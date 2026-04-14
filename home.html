@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerador Premium</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white">
+
+  <!-- Navbar -->
+  <header class="flex justify-between items-center p-6 bg-gray-800 shadow-lg">
+    <h1 class="text-2xl font-bold">⚡ GeradorX</h1>
+    <button class="bg-blue-600 px-4 py-2 rounded-xl hover:bg-blue-500">Login</button>
+  </header>
+
+  <!-- Hero -->
+  <section class="text-center py-20">
+    <h2 class="text-4xl font-bold mb-4">Gerador Automático</h2>
+    <p class="text-gray-400 mb-6">Gere contas de forma rápida e simples</p>
+    <button onclick="generate()" class="bg-green-600 px-6 py-3 rounded-2xl text-lg hover:bg-green-500">
+      Gerar Conta
+    </button>
+  </section>
+
+  <!-- Resultado -->
+  <section class="flex justify-center">
+    <div id="result" class="bg-gray-800 p-6 rounded-2xl w-96 text-left hidden">
+      <h3 class="text-xl mb-4 text-center">Conta Gerada</h3>
+
+      <img id="foto" class="w-24 h-24 rounded-full mx-auto mb-4"/>
+
+      <p id="nome"></p>
+      <p id="email"></p>
+      <p id="username"></p>
+      <p id="senha"></p>
+      <p id="telefone"></p>
+      <p id="idade"></p>
+      <p id="nascimento"></p>
+      <p id="pais"></p>
+      <p id="endereco"></p>
+    </div>
+  </section>
+
+  <!-- Planos -->
+  <section class="py-20 text-center">
+    <h2 class="text-3xl font-bold mb-10">Planos</h2>
+    <div class="flex justify-center gap-6">
+      
+      <div class="bg-gray-800 p-6 rounded-2xl w-60">
+        <h3 class="text-xl">Free</h3>
+        <p class="text-gray-400">Limitado</p>
+        <button class="mt-4 bg-blue-600 px-4 py-2 rounded-xl">Selecionar</button>
+      </div>
+
+      <div class="bg-blue-700 p-6 rounded-2xl w-60">
+        <h3 class="text-xl">Premium</h3>
+        <p>Geração ilimitada</p>
+        <button class="mt-4 bg-black px-4 py-2 rounded-xl">Comprar</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Script -->
+  <script>
+    async function generate() {
+      try {
+        const res = await fetch("http://localhost:3000/generate");
+        const data = await res.json();
+
+        document.getElementById("foto").src = data.foto;
+
+        document.getElementById("nome").innerText =
+          "👤 Nome: " + data.nome + " " + data.sobrenome;
+
+        document.getElementById("email").innerText =
+          "📧 Email: " + data.email;
+
+        document.getElementById("username").innerText =
+          "🔒 Username: " + data.username;
+
+        document.getElementById("senha").innerText =
+          "🔑 Senha: " + data.senha;
+
+        document.getElementById("telefone").innerText =
+          "📞 Telefone: " + data.telefone;
+
+        document.getElementById("idade").innerText =
+          "🎂 Idade: " + data.idade;
+
+        document.getElementById("nascimento").innerText =
+          "📅 Nascimento: " + new Date(data.nascimento).toLocaleDateString();
+
+        document.getElementById("pais").innerText =
+          "🌎 País: " + data.pais;
+
+        document.getElementById("endereco").innerText =
+          "📍 Endereço: " + data.endereco;
+
+        document.getElementById("result").classList.remove("hidden");
+
+      } catch (error) {
+        alert("Erro ao conectar com o servidor 😢");
+        console.error(error);
+      }
+    }
+  </script>
+
+</body>
+</html>
